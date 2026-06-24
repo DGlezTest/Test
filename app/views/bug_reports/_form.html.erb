@@ -1,0 +1,72 @@
+<%= form_with(model: bug_report, class: "contents") do |form| %>
+  <% if bug_report.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(bug_report.errors.count, "error") %> prohibited this bug_report from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% bug_report.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :project %>
+    <%= form.text_field :project, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:project].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:project].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :module_name %>
+    <%= form.text_field :module_name, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:module_name].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:module_name].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :severity, "Severidad (Obligatorio)" %>
+    <%= form.select :severity, ['Crítica', 'Alta', 'Media', 'Baja'], { prompt: "Seleccionar..." }, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:title].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:title].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :url %>
+    <%= form.text_field :url, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:url].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:url].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :steps_to_reproduce %>
+    <%= form.textarea :steps_to_reproduce, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:steps_to_reproduce].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:steps_to_reproduce].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :actual_result %>
+    <%= form.textarea :actual_result, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:actual_result].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:actual_result].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :expected_result %>
+    <%= form.textarea :expected_result, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:expected_result].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:expected_result].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :environment %>
+    <%= form.text_field :environment, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:environment].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:environment].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :status %>
+    <%= form.text_field :status, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": bug_report.errors[:status].none?, "border-red-400 focus:outline-red-600": bug_report.errors[:status].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+  
+    <div class="my-5">
+    <%= form.label :evidence, "Cargar Evidencia (Opcional)" %>
+    <%= form.file_field :evidence, class: "block shadow rounded-md border border-gray-200 outline-none px-3 py-2 mt-2 w-full" %>
+  </div>
+<% end %>

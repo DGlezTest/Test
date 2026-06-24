@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  project: MyString
+  module_name: MyString
+  severity: MyString
+  title: MyString
+  url: MyString
+  steps_to_reproduce: MyText
+  actual_result: MyText
+  expected_result: MyText
+  environment: MyString
+  status: MyString
+
+two:
+  project: MyString
+  module_name: MyString
+  severity: MyString
+  title: MyString
+  url: MyString
+  steps_to_reproduce: MyText
+  actual_result: MyText
+  expected_result: MyText
+  environment: MyString
+  status: MyString
