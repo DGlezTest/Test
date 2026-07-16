@@ -1,0 +1,8 @@
+Proyecto,Módulo,Severidad,Título,Pantalla/URL,Pasos,Resultado Actual,Resultado Esperado,Entorno,Evidencia,Estatus
+AERIS,captive Portal Splash ,Alta,"Al inicio, cuando te conectas a  la red wifi con ssid configurada como DDTEST en raspberry pi ",https://dev.aeris.apollo.ometra.mx/wifi-auth/opennds/error?reason=invalid_fas_payload,"1.-  Una vez configurado tu raspberry. Conectate al ssid  que configuraste,  prueba con DDTEST.
+2.-  Espera  a que se desplegue el portal donde mandara el mensaje de error .",El portal abre y se ve en el el mensaje que dice.  No fue posible iniciar sesion. No fue posible validar la informacion  enviada por el portal wifi.,"Cuando se despliega el portal en la primera conexion  cuando nuestra mac no esta registrada esperamos que el portal nos haga un redirect para entrar con las credenciales de caronte , para asi proseguir con el formulario para la adopcion de nuestro dispositivo  ",Navegador Web,https://drive.google.com/drive/folders/1z9Tb0XL24PFt5YpEFfBGIbt0JakVaU_F,Cerrado
+AERIS,RUT 241   Portal ,Crítica,"No autentica, una vez autenticado no puedes volver a abrir el portal .",,"1.- configuramos nuestro provisioner.sh para trabajar en 172.16.4.80 
+2.- instalamos la configuracion
+3.- nos conectamos al ssid de bootstrap 
+4.- adoptamos el dispositivo. 
+5.- cuando nos desconecta nos conectamos al ssid   AERIS ",te da internet libre ,deberia mostrar el portal para que selecciones un metodo de autenticacion,iOS,,Activo
